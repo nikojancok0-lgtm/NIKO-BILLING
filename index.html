@@ -1,1 +1,95 @@
 
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIKONET BILLING</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f9;font-family:Arial,sans-serif;color:#172033}
+header{background:#073b72;color:white;padding:25px 20px;border-radius:0 0 24px 24px}
+header h1{margin:0;font-size:25px;letter-spacing:1px}
+header p{margin:8px 0 0;color:#d5e7ff}
+main{max-width:500px;margin:22px auto;padding:0 16px}
+.card{background:white;padding:21px;border-radius:17px;margin-bottom:17px;box-shadow:0 4px 18px #142d4b0d}
+h2{font-size:19px;margin:0 0 17px}
+label{display:block;font-size:14px;margin:13px 0 7px}
+input{width:100%;padding:14px;border:1px solid #d8e0e9;border-radius:10px;font-size:16px}
+button{border:0;border-radius:10px;padding:14px;width:100%;font-size:15px;font-weight:bold;cursor:pointer}
+.primary{background:#0875d1;color:white;margin-top:15px}
+.methods{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.method{background:#f5f8fc;border:2px solid #e1e8f0;color:#26364b}
+.method.active{border-color:#0875d1;background:#eaf4ff;color:#075ca7}
+.note{font-size:13px;color:#65758a;line-height:1.6}
+footer{text-align:center;color:#758398;font-size:12px;padding:20px}
+#status{margin-top:13px;color:#0875a8;font-size:13px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+<h1>NIKONET BILLING</h1>
+<p>Layanan pembayaran internet NIKONET</p>
+</header>
+
+<main>
+<section class="card">
+<h2>Periksa Tagihan WiFi</h2>
+<form id="checkForm">
+<label>Username pelanggan / PPPoE</label>
+<input id="username" placeholder="Masukkan username pelanggan" required>
+<label>Nomor WhatsApp</label>
+<input id="phone" type="tel" placeholder="08xxxxxxxxxx" required>
+<button class="primary" type="submit">PERIKSA TAGIHAN</button>
+</form>
+<div id="status"></div>
+</section>
+
+<section class="card">
+<h2>Metode Pembayaran</h2>
+<div class="methods">
+<button class="method" data-method="QRIS">QRIS</button>
+<button class="method" data-method="DANA">DANA</button>
+<button class="method" data-method="BANK">Transfer Bank</button>
+</div>
+<p class="note" id="selected">Pilih metode pembayaran yang diinginkan.</p>
+</section>
+
+<section class="card">
+<h2>Informasi Pembayaran</h2>
+<p class="note">
+Pembayaran tagihan WiFi NIKONET.
+<br><br>
+Jatuh tempo setiap tanggal 10.
+<br><br>
+Untuk informasi tagihan dan bantuan pembayaran, hubungi admin NIKONET.
+</p>
+</section>
+</main>
+
+<footer>
+© 2026 NIKONET BILLING<br>
+Internet Cepat & Stabil
+</footer>
+
+<script>
+let selectedMethod="";
+document.querySelectorAll(".method").forEach(button=>{
+button.addEventListener("click",()=>{
+document.querySelectorAll(".method").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+selectedMethod=button.dataset.method;
+document.getElementById("selected").textContent=
+"Metode dipilih: "+selectedMethod+
+". Integrasi pembayaran akan diaktifkan pada tahap berikutnya.";
+});
+});
+
+document.getElementById("checkForm").addEventListener("submit",e=>{
+e.preventDefault();
+document.getElementById("status").textContent=
+"Form berhasil diisi. Koneksi database pelanggan akan diaktifkan pada tahap berikutnya.";
+});
+</script>
+</body>
+</html>
